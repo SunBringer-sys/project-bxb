@@ -79,13 +79,16 @@ class KBImportWorkflow:
             return END
 
 
-if __name__ == "__main__":
-    # 工作流
-    workflow = KBImportWorkflow()
-
-    # 初始化参数
-    init_state = {"import_file_path": "F:\\doc\\hak180使用说明书.pdf"}
-
-    # 执行工作流
-    final_state = workflow.run(init_state, stream=False)
-    print(final_state)
+# if __name__ == "__main__":
+#     # 工作流
+#     workflow = KBImportWorkflow()
+#
+#     # 初始化参数
+#     init_state = {
+#         "import_file_path": r"E:\资料\10_掌柜智库\掌柜智库课件1015\2.资料\04-设备手册汇总\doc\H3C LA2608室内无线网关 用户手册-6W100-整本手册.pdf",
+#         "file_dir": r"E:\doc_test\output",
+#     }
+#
+#     # 执行工作流
+#     final_state = workflow.run(init_state, stream=False)
+#     print(final_state)
