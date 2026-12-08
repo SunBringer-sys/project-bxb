@@ -332,7 +332,8 @@ class NodeDocumentSplit(BaseNode):
 
         try:
             # 拼接备份文件路径：固定文件名，便于查找
-            backup_path = Path("E:/doc_test") / state.get("file_title") / "chunks.json"
+            md_path_obj = Path(state.get("md_path"))
+            backup_path = md_path_obj.parent / f"{md_path_obj.stem}_chunks.json"
             Path(backup_path).parent.mkdir(parents=True, exist_ok=True)
             # 写入JSON文件：保留中文/格式化缩进，便于人工查看
             with open(backup_path, "w", encoding="utf-8") as f:

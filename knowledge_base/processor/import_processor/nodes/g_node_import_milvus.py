@@ -1,6 +1,7 @@
 import json
 import logging
 from typing import Dict, Any, List
+from pathlib import Path
 
 from pymilvus import DataType
 
@@ -54,6 +55,11 @@ class NodeImportMilvus(BaseNode):
 
         # 步骤5：更新全局状态，将回填后的切片回传下游
         state["chunks"] = updated_chunks
+
+        # 步骤6：Chunk结果本地JSON备份
+        md_path_obj = Path(state.get("md_path"))
+        with open(md_path_obj.parent / f"{md_path_obj.stem}_new_new_new_chunks.json", "w", encoding="utf-8") as f:
+            json.dump(updated_chunks, f, ensure_ascii=False, indent=2)
 
         return state
 

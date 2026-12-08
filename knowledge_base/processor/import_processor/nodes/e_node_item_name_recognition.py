@@ -1,6 +1,7 @@
 import json
 import logging
 from typing import Tuple, Dict, List
+from pathlib import Path
 
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_openai import ChatOpenAI
@@ -62,6 +63,11 @@ class NodeItemNameRecognition(BaseNode):
 
         # 步骤6：将数据存入Milvus向量数据库
         self._step_6_save_to_milvus(state, file_title, item_name, dense_vector, sparse_vector)
+
+        # 步骤7：Chunk结果本地JSON备份
+        md_path_obj = Path(state.get("md_path"))
+        with open(md_path_obj.parent / f"{md_path_obj.stem}_new_chunks.json", "w", encoding="utf-8") as f:
+            json.dump(chunks, f, ensure_ascii=False, indent=2)
 
         # 打印识别结果
         self.logger.info(f"--- 识别完成: {item_name} ---")

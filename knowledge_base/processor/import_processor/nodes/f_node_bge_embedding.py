@@ -1,6 +1,7 @@
 import json
 import logging
 from typing import List, Dict
+from pathlib import Path
 
 from processor.import_processor.base import BaseNode, setup_logging
 from processor.import_processor.exceptions import StateFieldError
@@ -40,6 +41,13 @@ class NodeBGEEmbedding(BaseNode):
 
         # 步骤3：更新全局状态，将带向量的chunks回传下游
         state['chunks'] = output_data
+
+
+        # 步骤4：Chunk结果本地JSON备份
+        md_path_obj = Path(state.get("md_path"))
+        with open(md_path_obj.parent / f"{md_path_obj.stem}_new_new_chunks.json", "w", encoding="utf-8") as f:
+            json.dump(output_data, f, ensure_ascii=False, indent=2)
+            
         return state
 
     def _step_1_validate_input(self, state: ImportGraphState) -> List[Dict]:

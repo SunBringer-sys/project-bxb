@@ -421,25 +421,3 @@ class NodeMDImg(BaseNode):
         self.logger.info(f"处理后MD文件已保存，新文件路径：{new_md_file_name}")
 
         return new_md_file_name
-
-# if __name__ == "__main__":
-#     setup_logging()
-#
-#     md_path = r""
-#     with open(md_path, "r", encoding="utf-8") as f:
-#         md_content = f.read()
-#
-#     init_state = {"md_path": md_path, "md_content": md_content}
-#
-#     node_md_img = NodeMDImg()
-#     result = node_md_img(init_state)
-#
-#     new_content = result["md_content"]
-#     print("=" * 60)
-#     print(f"新 md_path   : {result['md_path']}")
-#     print(f"原内容长度   : {len(md_content):,}")
-#     print(f"新内容长度   : {len(new_content):,}")
-#     print(f"图片引用总数 : {new_content.count('![')}")
-#     print(f"MinIO 链接数 : {new_content.count('http://')}")
-#     print("=" * 60)
-#     print(new_content[:400])
