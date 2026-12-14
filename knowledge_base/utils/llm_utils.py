@@ -27,8 +27,3 @@ def get_llm_client(model: str | None = None, json_mode: bool = False):
     _llm_client_cache[key] = client
 
     return client
-
-if __name__ == "__main__":
-    client = get_llm_client("qwen3.8-max")
-    invoke = client.invoke("你好 ，请问你是谁？")
-    print(invoke)

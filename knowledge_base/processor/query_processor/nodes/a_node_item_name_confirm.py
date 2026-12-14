@@ -7,13 +7,13 @@ from langchain_openai import ChatOpenAI
 from config.lm_config import lm_config
 from config.milvus_config import milvus_config
 from processor.query_processor.base import NodeBase
-from processor.query_processor.prompt import ITEM_NAME_EXTRACT_SYSTEM_PROMPT, ITEM_NAME_EXTRACT_TEMPLATE
+from processor.query_processor.prompt.item_name_confirm import ITEM_NAME_EXTRACT_SYSTEM_PROMPT, ITEM_NAME_EXTRACT_TEMPLATE
 from processor.query_processor.state import QueryGraphState
 from tool.logger import logger
 from utils.embedding_utils import generate_embeddings
-from utils.json_format_utils import format_json
 from utils.milvus_utils import create_hybrid_search_requests, get_milvus_client, hybrid_search
 from utils.mongo_history_utils import get_recent_messages, save_chat_message, update_message_item_names
+from utils.task_utils import add_done_task
 
 
 class NodeItemNameConfirm(NodeBase):
@@ -68,6 +68,9 @@ class NodeItemNameConfirm(NodeBase):
 
         # 8. 写入最终历史
         self._step_8_write_history(state, session_id, rewritten_query, message_id)
+
+        add_done_task(state.get("session_id"), self.name, state.get("is_stream"))
+
         return state
 
     def _step_1_validate_param(self, state: QueryGraphState) -> Tuple[str, str]:
@@ -416,12 +419,3 @@ class NodeItemNameConfirm(NodeBase):
 
         # 返回最终会话状态，供下游节点使用
         return state
-
-# if __name__ == "__main__":
-#     init_state = {
-#         "session_id": "test_a_node_001",
-#         "original_query": "华为擎云B530 怎么装系统？"
-#     }
-#     node_item_name_confirm = NodeItemNameConfirm()
-#     result = node_item_name_confirm(init_state)
-#     logger.info(format_json(result))

@@ -30,6 +30,5 @@ def rerank_documents(query: str, documents: list[str]) -> list[float]:
     results = response.get("output").get("results")
     for result in results:
         rerank_scores[result.get("index")] = result.get("relevance_score")
-
-    print(f"rerank_scores:{rerank_scores}")
+        
     return rerank_scores
