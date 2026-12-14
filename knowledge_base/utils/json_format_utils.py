@@ -19,3 +19,6 @@ class CustomJSONEncoder(json.JSONEncoder):
 
 def format_json(data: Any, indent: int = 4, ensure_ascii: bool = False) -> str:
     return json.dumps(data, indent=indent, ensure_ascii=ensure_ascii, cls=CustomJSONEncoder)
+
+def serialize_json(data: Any, indent: int = 4, ensure_ascii: bool = False) -> str:
+    return format_json(data, indent=indent, ensure_ascii=ensure_ascii)
