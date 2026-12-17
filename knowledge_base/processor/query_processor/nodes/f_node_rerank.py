@@ -1,8 +1,5 @@
 # processor/query_processor/nodes/node_rerank.py
 from typing import Dict, Any, List
-
-from openai.resources.skills import content
-
 from processor.query_processor.base import NodeBase
 from processor.query_processor.state import QueryGraphState
 from tool.logger import logger
@@ -121,7 +118,7 @@ class NodeRerank(NodeBase):
 
         except Exception as e:
             logger.error(f"Rerank 重排序失败: {str(e)}")
-            return [{**merged_mulit_docs, "score": None}]
+            return [{**doc, "score": None} for doc in merged_mulit_docs]
 
     def _step_3_cliff_cutoff(self, ranked_docs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """断崖检测截断：相邻得分差距超过阈值时截断。"""

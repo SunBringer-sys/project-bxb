@@ -43,7 +43,7 @@ class NodeWebSearchMcp(NodeBase):
                     if not snippet:
                         continue
                     docs.append({"title": title, "url": url, "snippet": snippet})
-                logger.info("MCP 搜索结果:",docs)
+                logger.info("MCP 搜索结果: %s", docs)
 
         add_done_task(state.get("session_id"), self.name, state.get("is_stream"))
 
