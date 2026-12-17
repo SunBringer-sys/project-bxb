@@ -8,8 +8,11 @@ from abc import ABC, abstractmethod
 from typing import TypeVar, Optional
 import logging
 
+from langgraph.graph import state
+
 from processor.import_processor.import_config import ImportConfig, get_config
 from processor.import_processor.exceptions import ImportProcessError
+from utils.task_utils import add_running_task, add_done_task
 
 T = TypeVar("T")  # 泛型状态类型
 
@@ -65,9 +68,13 @@ class BaseNode(ABC):
         try:
             # 1. 开始准备执行节点
             self.logger.info(f"--- {self.name} 开始 ---")
+            # 开始：记录节点运行状态
+            add_running_task(state["task_id"], self.name)
 
             # 2. 执行节点
             result = self.process(state)
+            # 结束：记录节点完成状态
+            add_done_task(state["task_id"], self.name)
 
             # 3. 执行节点成功
             self.logger.info(f"--- {self.name} 完成 ---")
